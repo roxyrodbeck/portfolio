@@ -1,6 +1,6 @@
 @media screen and (max-width: 1200px) {
   #profile {
-    height: 83vh;
+    min-height: 83vh;
     margin-bottom: 6rem;
   }
   .about-containers {
@@ -9,7 +9,7 @@
 
   #contact,
   #projects {
-    height: fit-content;
+    min-height: 80vh;
   }
 
   article {
@@ -21,8 +21,7 @@
 
 .about-pic {
 max-height: 99%;
-    width: auto;
-    margin-top: -1rem;
+width: auto;
 
 }
 .about-title {
@@ -36,6 +35,7 @@ max-height: 99%;
 .roxy-photo-1 {
     max-width: 150%;
     height: auto;
+    margin-top: -2rem;
 }
 
 .badge-details-container {
@@ -97,7 +97,7 @@ li:hover {
   }
   section,
   .section-container {
-    height: fit-content;
+    min-height: 70vh;
   }
   section {
     margin: 0 5%;
@@ -146,7 +146,9 @@ margin-top: -1rem;
 }
 
 @media screen and (max-width: 600px) {
-  #contact,
+  #contact {
+    min-height: 60vh;
+  }
   footer {
     height: 40vh;
   }
@@ -177,7 +179,7 @@ li:hover {
   }
 
   #profile {
-    height: 83vh;
+    min-height: 83vh;
     margin-bottom: 0;
   }
   article {
@@ -325,4 +327,58 @@ li:hover {
   .gallery-grid {
     gap: 1rem;
   }
+
+
+  .section__pic-container, .pic-container {
+    position: relative;
+    display: inline-block;
+    height: 400px;
+    width: 400px;
+    margin: auto 0;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+}
+
+.roxy-photo-1 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.5s ease-in-out;
+    border: 3px solid black;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.section__pic-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('RRBassets/roxy_antiJSjs.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    border-radius: 50%;
+    border: 3px solid black;
+    aspect-ratio: 1 / 1;
+    z-index: 1;
+
+}
+
+.contact-info-container p {
+    row-gap: 0.1rem;
+}
+
+.viewRes, .emailAddy {
+margin-right: 10px;
+}
+
+
 }
